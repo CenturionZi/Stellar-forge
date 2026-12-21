@@ -1,3 +1,15 @@
+// Copyright 2024 Stellar-K8s Contributors
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 //! # Index Basket
 //!
 //! A Soroban contract that bundles several SEP-41 tokens into one fully
@@ -509,26 +521,32 @@ impl IndexBasket {
     // Views
     // -----------------------------------------------------------------------
 
+    /// Returns the address authorized to administer the basket.
     pub fn admin(env: Env) -> Address {
         read_admin(&env)
     }
 
+    /// Returns the basket's underlying components in configured order.
     pub fn components(env: Env) -> Vec<Component> {
         read_components(&env)
     }
 
+    /// Returns each component's tracked reserve in component order.
     pub fn reserves(env: Env) -> Vec<i128> {
         read_reserves(&env)
     }
 
+    /// Returns the total outstanding basket-token supply.
     pub fn total_supply(env: Env) -> i128 {
         token::total_supply(&env)
     }
 
+    /// Returns the configured oracle, staleness bound, and rebalance incentive.
     pub fn rebalance_params(env: Env) -> RebalanceParams {
         read_params(&env)
     }
 
+    /// Returns whether `arbitrageur` is currently allow-listed to rebalance.
     pub fn is_arbitrageur(env: Env, arbitrageur: Address) -> bool {
         env.storage()
             .persistent()

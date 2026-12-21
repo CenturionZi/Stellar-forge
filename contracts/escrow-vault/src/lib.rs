@@ -1,3 +1,15 @@
+// Copyright 2024 Stellar-K8s Contributors
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 //! # Non-custodial Escrow & Collateral Vault
 //!
 //! A collateral vault for validator node operators who want to stake assets
@@ -51,6 +63,7 @@ impl Address {
         Address(bytes)
     }
 
+    /// Returns this address's 32-byte representation.
     pub fn to_bytes(&self) -> [u8; 32] {
         self.0
     }
@@ -236,10 +249,12 @@ pub struct TokenLedger {
 }
 
 impl TokenLedger {
+    /// Creates an empty token ledger.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Returns `addr`'s balance, or zero when the address has no ledger entry.
     pub fn balance_of(&self, addr: &Address) -> Amount {
         self.balances.get(addr).copied().unwrap_or(0)
     }
@@ -311,26 +326,32 @@ impl Vault {
         })
     }
 
+    /// Returns the vault's validated configuration.
     pub fn config(&self) -> &VaultConfig {
         &self.config
     }
 
+    /// Returns position `id`, or `None` if it does not exist.
     pub fn position(&self, id: u64) -> Option<&Position> {
         self.positions.get(&id)
     }
 
+    /// Iterates over all collateral positions; iteration order is unspecified.
     pub fn positions(&self) -> impl Iterator<Item = &Position> {
         self.positions.values()
     }
 
+    /// Returns collateral reserved for notifiers after confirmed slashes.
     pub fn slashed_reserve(&self) -> Amount {
         self.slashed_reserve
     }
 
+    /// Returns yield admitted to the pool but not yet distributed.
     pub fn yield_pool(&self) -> Amount {
         self.yield_pool
     }
 
+    /// Returns the vault's current token-ledger balance.
     pub fn token_balance(&self) -> Amount {
         self.ledger.balance_of(&vault_address())
     }

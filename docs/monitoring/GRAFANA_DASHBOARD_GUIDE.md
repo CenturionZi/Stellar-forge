@@ -249,7 +249,7 @@ groups:
       
       - alert: LowWASMCacheHitRate
         expr: |
-          rate(stellar_soroban_wasm_cache_hits[5m]) / 
+          rate(stellar_soroban_wasm_cache_hits[5m]) /
           (rate(stellar_soroban_wasm_cache_hits[5m]) + rate(stellar_soroban_wasm_cache_misses[5m])) < 0.7
         for: 10m
         labels:
@@ -377,5 +377,5 @@ receivers:
 ## Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/OtowoOrg/Stellar-K8s/issues
-- Documentation: https://github.com/OtowoOrg/Stellar-K8s/tree/main/docs
+- GitHub Issues: https://github.com/agnesnaomiolim-cloud/Stellar-forge/issues
+- Documentation: https://github.com/agnesnaomiolim-cloud/Stellar-forge/tree/main/docs

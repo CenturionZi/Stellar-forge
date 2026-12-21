@@ -1,3 +1,15 @@
+// Copyright 2024 Stellar-K8s Contributors
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 //! # Concentrated Liquidity AMM
 //!
 //! A Uniswap-v3-style pool in which liquidity providers allocate capital to
@@ -122,6 +134,9 @@ fn from_host(v: &U256) -> ethnum::U256 {
 
 #[contractimpl]
 impl ClAmm {
+    /// Initializes the pool admin and asset configuration. `token0`/`token1`
+    /// identify ordered assets; `fee` is in 1e-6 units and `tick_spacing` sets
+    /// supported tick increments. Invalid ordering, fee, or spacing aborts construction.
     pub fn __constructor(
         env: Env,
         admin: Address,
@@ -172,10 +187,12 @@ impl ClAmm {
         tick
     }
 
+    /// Returns the pool's token, fee, and tick-spacing configuration.
     pub fn config(env: Env) -> PoolConfig {
         env.storage().instance().get(&DataKey::Config).unwrap()
     }
 
+    /// Returns the initialized price and tick, or `None` before initialization.
     pub fn slot0(env: Env) -> Option<Slot0> {
         env.storage().instance().get(&DataKey::Slot0)
     }

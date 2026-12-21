@@ -1,4 +1,16 @@
 #![no_std]
+// Copyright 2024 Stellar-K8s Contributors
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
 mod segmentation;
 
@@ -22,11 +34,13 @@ pub enum BatchPayError {
     LengthMismatch = 5,
     InvalidAmount = 6,
     DuplicateBatch = 7,
+    // Retained to keep the public error code stable; payout calls no longer use a lock.
     ReentrantCall = 8,
 }
 
 #[contractimpl]
 impl BatchPayContract {
+    /// Sets up the contract with its admin and payment token; can only be called once.
     pub fn initialize(env: Env, admin: Address, token: Address) -> Result<(), BatchPayError> {
         admin.require_auth();
         if env.storage().instance().has(&DataKey::Config) {
@@ -36,10 +50,11 @@ impl BatchPayContract {
         env.storage()
             .instance()
             .set(&DataKey::Config, &Config { admin, token });
-        env.storage().instance().set(&DataKey::Processing, &false);
         Ok(())
     }
 
+    /// Validates a batch and transfers the given token amounts to each recipient.
+    /// Rejects empty, oversized, or previously processed batches.
     pub fn process_batch(
         env: Env,
         batch_id: BytesN<32>,
@@ -51,10 +66,6 @@ impl BatchPayContract {
             .instance()
             .get(&DataKey::Config)
             .ok_or(BatchPayError::NotInitialized)?;
-
-        if segmentation::is_processing(&env) {
-            return Err(BatchPayError::ReentrantCall);
-        }
 
         config.admin.require_auth();
         match segmentation::validate_batch(&recipients, &amounts) {
@@ -72,7 +83,6 @@ impl BatchPayContract {
             return Err(BatchPayError::DuplicateBatch);
         }
 
-        env.storage().instance().set(&DataKey::Processing, &true);
         env.storage().persistent().set(&processed_key, &true);
 
         let contract_address = env.current_contract_address();
@@ -98,7 +108,6 @@ impl BatchPayContract {
             token_client.transfer(&contract_address, &recipient, &amount);
         }
 
-        env.storage().instance().set(&DataKey::Processing, &false);
         Ok(())
     }
 }
@@ -180,6 +189,29 @@ mod test {
 
         assert_eq!(token.balance(&first_recipient), 40);
         assert_eq!(token.balance(&second_recipient), 60);
+    }
+
+    #[test]
+    fn distinct_batches_use_independent_replay_keys() {
+        let (env, token_address, contract_id) = setup();
+        let client = BatchPayContractClient::new(&env, &contract_id);
+        let token = token::Client::new(&env, &token_address);
+        let first = Address::generate(&env);
+        let second = Address::generate(&env);
+
+        client.process_batch(
+            &BytesN::from_array(&env, &[1; 32]),
+            &vec![&env, first.clone()],
+            &vec![&env, 125_i128],
+        );
+        client.process_batch(
+            &BytesN::from_array(&env, &[2; 32]),
+            &vec![&env, second.clone()],
+            &vec![&env, 375_i128],
+        );
+
+        assert_eq!(token.balance(&first), 125);
+        assert_eq!(token.balance(&second), 375);
     }
 
     #[test]

@@ -1,3 +1,15 @@
+// Copyright 2024 Stellar-K8s Contributors
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 //! Arbitration logic for the escrow contract.
 ///
 /// The arbiter may only allocate locked funds to the buyer, the seller,
@@ -11,7 +23,7 @@ use crate::{DisputeOutcome, Escrow};
 ///
 /// Returns (buyer_amount, seller_amount).
 pub fn compute_split(escrow: &Escrow, outcome: &DisputeOutcome) -> (u128, u128) {
-    let net = escrow.amount - escrow\n        .fee;
+    let net = escrow.amount - escrow.fee;
     match outcome {
         DisputeOutcome::BuyerWins => (net, 0),
         DisputeOutcome::SellerWins => (0, net),
@@ -21,7 +33,7 @@ pub fn compute_split(escrow: &Escrow, outcome: &DisputeOutcome) -> (u128, u128) 
             // Must sum to 10000 bps (100%).
             // This is enforced at the contract boundary too, but we guard here as well.
             if buyer_bps + seller_bps != 10_000 {
-                panic!"Error:InvalidSplit");
+                panic!("Error:InvalidSplit");
             }
             let buyer_amount = (net * buyer_bps) / 10_000;
             let seller_amount = net - buyer_amount;
