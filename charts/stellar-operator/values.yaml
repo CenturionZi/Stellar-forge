@@ -432,6 +432,12 @@ security:
     failurePolicy: Fail
   imagePolicy:
     allowLatestTag: false
+  egressShaper:
+    enabled: false
+    internalRate: "10gbit"
+    externalRate: "1gbit"
+    burst: "32kb"
+    internalSubnets: []
 
     internalSubnets: []
 
