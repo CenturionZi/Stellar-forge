@@ -11,6 +11,9 @@ on:
     - cron: '0 9 * * 1' # Every Monday at 09:00 UTC
   workflow_dispatch: # Allow manual trigger
 
+permissions:
+  contents: read
+
 jobs:
   stale-artifact-audit:
     name: Stale Artifact Regression
