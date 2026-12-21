@@ -439,8 +439,6 @@ security:
     burst: "32kb"
     internalSubnets: []
 
-    internalSubnets: []
-
 # Network Isolation — prevents cross-network traffic between Mainnet and Testnet namespaces.
 #
 # When enabled, the Helm chart deploys namespace-level NetworkPolicies that block

@@ -74,6 +74,7 @@ PROFILES=(
 HIGH_RISK_PATTERNS=(
   'image:'
   'replicaCount:'
+  'replicas:'
   'resources:'
   'rules:'
   'secrets:'
@@ -166,7 +167,7 @@ yaml_diff() {
     diff -u "${left}" "${right}" > "${output}" 2>&1 || true
   fi
 
-  [[ -s "${output}" ]]
+  [[ ! -s "${output}" ]]
 }
 
 # ── Check for high-risk field changes in a diff ──────────────────────────────

@@ -6,8 +6,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator
 rules:
 - apiGroups:
@@ -141,12 +141,27 @@ rules:
   - delete
 - apiGroups:
   - ''
+  resourceNames:
+  - stellar-operator-gitops-source
+  - stellar-operator-gitops-age-key
   resources:
   - secrets
   verbs:
   - get
   - list
   - watch
+- apiGroups:
+  - ''
+  resourceNames:
+  - stellar-operator-gitops-source
+  - stellar-operator-gitops-age-key
+  resources:
+  - secrets
+  verbs:
+  - create
+  - update
+  - patch
+  - delete
 - apiGroups:
   - apps
   resources:
@@ -175,6 +190,18 @@ rules:
   - networking.k8s.io
   resources:
   - networkpolicies
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - policy
+  resources:
+  - poddisruptionbudgets
   verbs:
   - get
   - list
@@ -229,6 +256,32 @@ rules:
   - pods/eviction
   verbs:
   - create
+- apiGroups:
+  - bitnami.com
+  resources:
+  - sealedsecrets
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - bitnami.com
+  resources:
+  - sealedsecrets/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - ''
+  resourceNames:
+  - stellar-operator-gitops-source
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -237,8 +290,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-namespace-reader
 rules:
 - apiGroups:
@@ -250,14 +303,34 @@ rules:
   - list
 ---
 apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/instance: stellar-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: stellar-operator
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
+  name: stellar-operator-node-reader
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
   labels:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -275,8 +348,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-namespace-reader
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -287,17 +360,36 @@ subjects:
   name: stellar-operator
   namespace: stellar-system
 ---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app.kubernetes.io/instance: stellar-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: stellar-operator
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
+  name: stellar-operator-node-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: stellar-operator-node-reader
+subjects:
+- kind: ServiceAccount
+  name: stellar-operator
+  namespace: stellar-system
+---
 apiVersion: v1
 data:
-  config.yaml: "defaultResources:\n  validator:\n    requests:\n      cpu: \"2\"\n      memory: \"8Gi\"\n    limits:\n      cpu: \"4\"\n      memory: \"16Gi\"\n  horizon:\n    requests:\n      cpu: \"1\"\n      memory: \"4Gi\"\n    limits:\n      cpu: \"4\"\n      memory: \"16Gi\"\n  sorobanRpc:\n    requests:\n      cpu: \"2\"\n      memory: \"8Gi\"\n    limits:\n      cpu: \"8\"\n      memory: \"32Gi\"\n"
+  config.yaml: "defaultResources:\n  validator:\n    requests:\n      cpu: \"2\"\n      memory: \"8Gi\"\n    limits:\n      cpu: \"4\"\n      memory: \"16Gi\"\n  horizon:\n    requests:\n      cpu: \"1\"\n      memory: \"4Gi\"\n    limits:\n      cpu: \"4\"\n      memory: \"16Gi\"\n  sorobanRpc:\n    requests:\n      cpu: \"2\"\n      memory: \"8Gi\"\n    limits:\n      cpu: \"8\"\n      memory: \"32Gi\"\nkeyRotation:\n  enabled: false\n  intervalSecs: 86400\n  validationWindowSecs: 30\n  validationSampleIntervalSecs: 5\n  minAuthenticatedPeers: 1\n  maxUnhealthySamples: 0\n  rollbackOnFailure: true\n"
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-defaults
 ---
 apiVersion: v1
@@ -309,21 +401,23 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-otel-collector
 ---
 apiVersion: v1
 data:
+  enable_cost_optimization: 'false'
   enable_dr: 'true'
+  enable_rate_limiting: 'false'
 kind: ConfigMap
 metadata:
   labels:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-config
   namespace: stellar-system
 ---
@@ -334,8 +428,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellarnodes.stellar.org
 spec:
   group: stellar.org
@@ -370,6 +464,58 @@ spec:
         properties:
           spec:
             properties:
+              autoscaling:
+                properties:
+                  cache:
+                    description: Bounded fail-open cache for read-only Soroban RPC state requests
+                    properties:
+                      enabled:
+                        default: false
+                        type: boolean
+                      image:
+                        nullable: true
+                        type: string
+                      maxBytes:
+                        default: 67108864
+                        format: int64
+                        maximum: 67108864
+                        minimum: 1
+                        type: integer
+                      maxEntries:
+                        default: 10000
+                        format: int64
+                        maximum: 10000
+                        minimum: 1
+                        type: integer
+                      ttlSecs:
+                        default: 30
+                        format: int64
+                        minimum: 1
+                        type: integer
+                    type: object
+                type: object
+                x-kubernetes-preserve-unknown-fields: true
+              backupConfig:
+                description: Pre-upgrade backup configuration for Validator PVC snapshots. When set, the operator snapshots the PVC before applying a new version.
+                properties:
+                  encryptionKeyRef:
+                    description: Reference to a Cloud KMS key for encrypting the snapshot.
+                    nullable: true
+                    type: string
+                  flushBeforeSnapshot:
+                    default: false
+                    description: If true, attempt to flush/lock the Stellar DB briefly before creating the snapshot.
+                    type: boolean
+                  readyTimeoutSeconds:
+                    default: 300
+                    description: Maximum time in seconds to wait for the snapshot to become ReadyToUse before failing the upgrade.
+                    format: int64
+                    minimum: 0
+                    type: integer
+                  volumeSnapshotClassName:
+                    description: VolumeSnapshotClass name. If unset, the default class for the PVC's driver is used.
+                    type: string
+                type: object
               diagnosticSidecarResources:
                 description: Resource requests and limits for the operator-managed diagnostic health-check sidecar. Defaults to 50m CPU and 64Mi memory for both requests and limits when unset.
                 nullable: true
@@ -505,6 +651,9 @@ spec:
                 properties:
                   captiveCoreConfig:
                     type: string
+                  captiveCoreStructuredConfig:
+                    type: object
+                    x-kubernetes-preserve-unknown-fields: true
                   enablePreflight:
                     type: boolean
                   maxEventsPerRequest:
@@ -512,6 +661,7 @@ spec:
                   stellarCoreUrl:
                     type: string
                 type: object
+                x-kubernetes-preserve-unknown-fields: true
               storage:
                 properties:
                   annotations:
@@ -578,6 +728,35 @@ spec:
                 default: false
                 description: Suspend the node without deleting resources
                 type: boolean
+              upgradeSafety:
+                description: Snapshot-based upgrade safety. When enabled, the operator pauses the StatefulSet rollout, creates a CSI VolumeSnapshot of the data PVC, and resumes the image update only after ReadyToUse.
+                properties:
+                  enabled:
+                    default: false
+                    description: Enable pre-upgrade PVC snapshot gating.
+                    type: boolean
+                  encryptionKeyRef:
+                    description: Reference to a Cloud KMS key for encrypting the snapshot.
+                    nullable: true
+                    type: string
+                  flushBeforeSnapshot:
+                    default: false
+                    description: If true, attempt to flush/lock the Stellar DB briefly before creating the snapshot.
+                    type: boolean
+                  haltOnCsiUnavailable:
+                    default: true
+                    description: Halt the upgrade and emit a Warning event when the CSI snapshot driver is unavailable.
+                    type: boolean
+                  readyTimeoutSeconds:
+                    default: 300
+                    description: Maximum time in seconds to wait for ReadyToUse before failing the upgrade.
+                    format: int64
+                    minimum: 0
+                    type: integer
+                  volumeSnapshotClassName:
+                    description: VolumeSnapshotClass name. If unset, the default class for the PVC's driver is used.
+                    type: string
+                type: object
               validatorConfig:
                 properties:
                   catchupComplete:
@@ -738,8 +917,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: tenants.stellar.org
 spec:
   group: stellar.org
@@ -828,8 +1007,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: tenantusages.stellar.org
 spec:
   group: stellar.org
@@ -897,8 +1076,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator
 spec:
   replicas: 3
@@ -948,6 +1127,12 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: metadata.name
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: OPERATOR_LEASE_NAME
+          value: stellar-operator-leader
         - name: OPERATOR_NAMESPACE
           value: stellar-system
         - name: REST_API_PORT
@@ -1061,8 +1246,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-otel-collector
 spec:
   replicas: 1
@@ -1081,7 +1266,7 @@ spec:
       containers:
       - args:
         - --config=/conf/config.yaml
-        image: otel/opentelemetry-collector-contrib:0.99.0
+        image: 'otel/opentelemetry-collector-contrib:'
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
@@ -1108,8 +1293,8 @@ spec:
             cpu: 200m
             memory: 256Mi
           requests:
-            cpu: 50m
-            memory: 64Mi
+            cpu: 100m
+            memory: 128Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -1142,8 +1327,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
     stellar.org/watcher-cloud: gcp
     stellar.org/watcher-region: europe-west1
   name: stellar-operator-watcher-europe-west1
@@ -1265,8 +1450,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
     stellar.org/watcher-cloud: aws
     stellar.org/watcher-region: us-east-1
   name: stellar-operator-watcher-us-east-1
@@ -1388,8 +1573,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
     stellar.org/watcher-cloud: aws
     stellar.org/watcher-region: us-west-2
   name: stellar-operator-watcher-us-west-2
@@ -1509,8 +1694,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-horizon-hpa
   namespace: stellar-mainnet
 spec:
@@ -1574,8 +1759,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-pre-install
   namespace: stellar-system
 spec:
@@ -1623,8 +1808,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-pre-upgrade
   namespace: stellar-system
 spec:
@@ -1641,7 +1826,7 @@ spec:
       - command:
         - /bin/sh
         - -c
-        - "\nset -e\necho \"=== Stellar Operator Pre-Upgrade Checks ===\"\n\n# Backup current CRD definitions\necho \"Backing up current CRD definitions...\"\nkubectl get crd stellarnodes.stellar.org -o yaml > /tmp/stellarnode-crd-backup.yaml 2>/dev/null || true\n\n# Check for running StellarNodes\necho \"Checking for active StellarNode resources...\"\nACTIVE_NODES=$(kubectl get stellarnodes --all-namespaces --no-headers 2>/dev/null | wc -l)\nif [ \"$ACTIVE_NODES\" -gt 0 ]; then\n  echo \"⚠ WARNING: Found $ACTIVE_NODES active StellarNode(s)\"\n  echo \"  Upgrade will proceed but nodes may experience brief disruption\"\n  kubectl get stellarnodes --all-namespaces\nelse\n  echo \"✓ No active StellarNodes found\"\nfi\n\n# Check operator deployment status\necho \"Checking current operator deployment...\"\nif kubectl get deployment stellar-operator -n stellar-system 2>/dev/null; then\n  READY_REPLICAS=$(kubectl get deployment stellar-operator -n stellar-system -o jsonpath='{.status.readyReplicas}' 2>/dev/null || echo \"0\")\n  DESIRED_REPLICAS=$(kubectl get deployment stellar-operator -n stellar-system -o jsonpath='{.spec.replicas}' 2>/dev/null || echo \"0\")\n  echo \"  Current replicas: $READY_REPLICAS/$DESIRED_REPLICAS\"\n\n  if [ \"$READY_REPLICAS\" != \"$DESIRED_REPLICAS\" ]; then\n    echo \"⚠ WARNING: Operator is not fully ready before upgrade\"\n  fi\nfi\n\n# Check for breaking changes in CRD schema\necho \"Validating CRD compatibility...\"\nCURRENT_VERSION=$(kubectl get crd stellarnodes.stellar.org -o jsonpath='{.spec.versions[0].name}' 2>/dev/null || echo \"unknown\")\necho \"  Current CRD version: $CURRENT_VERSION\"\n\n# Validate that no nodes are in critical state\necho \"Checking node health status...\"\nCRITICAL_NODES=$(kubectl get stellarnodes --all-namespaces -o json 2>/dev/null | \\\n  jq -r '.items[] | select(.status.phase == \"Failed\" or .status.phase == \"Error\") | .metadata.name' | wc -l)\n\nif [ \"$CRITICAL_NODES\" -gt 0 ]; then\n  echo \"⚠ WARNING: $CRITICAL_NODES node(s) in Failed/Error state\"\n  echo \"  Consider resolving these issues before upgrading\"\nfi\n\n# Check for pending PVCs\necho \"Checking for pending PVCs...\"\nPENDING_PVCS=$(kubectl get pvc --all-namespaces --field-selector=status.phase=Pending 2>/dev/null | grep stellar | wc -l || echo \"0\")\nif [ \"$PENDING_PVCS\" -gt 0 ]; then\n  echo \"⚠ WARNING: $PENDING_PVCS pending PVC(s) found\"\nfi\n\n# Verify rollback capability\necho \"Verifying rollback capability...\"\nHELM_HISTORY=$(helm history stellar-operator -n stellar-system --max 1 -o json 2>/dev/null || echo \"[]\")\nif [ \"$HELM_HISTORY\" != \"[]\" ]; then\n  echo \"✓ Previous release found - rollback is possible\"\nelse\n  echo \"⚠ WARNING: No previous release found - rollback may not be possible\"\nfi\n\n# Create upgrade checkpoint\necho \"Creating upgrade checkpoint...\"\nkubectl create configmap stellar-operator-upgrade-checkpoint \\\n  --from-literal=timestamp=\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" \\\n  --from-literal=from-version=\"0.1.0\" \\\n  --from-literal=active-nodes=\"$ACTIVE_NODES\" \\\n  -n stellar-system \\\n  --dry-run=client -o yaml | kubectl apply -f -\n\necho \"\"\necho \"=== Pre-Upgrade Checks Complete ===\"\necho \"✓ Ready to proceed with upgrade\"\necho \"\"\n"
+        - "\nset -e\necho \"=== Stellar Operator Pre-Upgrade Checks ===\"\n\n# Backup current CRD definitions\necho \"Backing up current CRD definitions...\"\nkubectl get crd stellarnodes.stellar.org -o yaml > /tmp/stellarnode-crd-backup.yaml 2>/dev/null || true\n\n# Check for running StellarNodes\necho \"Checking for active StellarNode resources...\"\nACTIVE_NODES=$(kubectl get stellarnodes --all-namespaces --no-headers 2>/dev/null | wc -l)\nif [ \"$ACTIVE_NODES\" -gt 0 ]; then\n  echo \"⚠ WARNING: Found $ACTIVE_NODES active StellarNode(s)\"\n  echo \"  Upgrade will proceed but nodes may experience brief disruption\"\n  kubectl get stellarnodes --all-namespaces\nelse\n  echo \"✓ No active StellarNodes found\"\nfi\n\n# Check operator deployment status\necho \"Checking current operator deployment...\"\nif kubectl get deployment stellar-operator -n stellar-system 2>/dev/null; then\n  READY_REPLICAS=$(kubectl get deployment stellar-operator -n stellar-system -o jsonpath='{.status.readyReplicas}' 2>/dev/null || echo \"0\")\n  DESIRED_REPLICAS=$(kubectl get deployment stellar-operator -n stellar-system -o jsonpath='{.spec.replicas}' 2>/dev/null || echo \"0\")\n  echo \"  Current replicas: $READY_REPLICAS/$DESIRED_REPLICAS\"\n\n  if [ \"$READY_REPLICAS\" != \"$DESIRED_REPLICAS\" ]; then\n    echo \"⚠ WARNING: Operator is not fully ready before upgrade\"\n  fi\nfi\n\n# Check for breaking changes in CRD schema\necho \"Validating CRD compatibility...\"\nCURRENT_VERSION=$(kubectl get crd stellarnodes.stellar.org -o jsonpath='{.spec.versions[0].name}' 2>/dev/null || echo \"unknown\")\necho \"  Current CRD version: $CURRENT_VERSION\"\n\n# Validate that no nodes are in critical state\necho \"Checking node health status...\"\nCRITICAL_NODES=$(kubectl get stellarnodes --all-namespaces -o json 2>/dev/null | \\\n  jq -r '.items[] | select(.status.phase == \"Failed\" or .status.phase == \"Error\") | .metadata.name' | wc -l)\n\nif [ \"$CRITICAL_NODES\" -gt 0 ]; then\n  echo \"⚠ WARNING: $CRITICAL_NODES node(s) in Failed/Error state\"\n  echo \"  Consider resolving these issues before upgrading\"\nfi\n\n# Check for pending PVCs\necho \"Checking for pending PVCs...\"\nPENDING_PVCS=$(kubectl get pvc --all-namespaces --field-selector=status.phase=Pending 2>/dev/null | grep stellar | wc -l || echo \"0\")\nif [ \"$PENDING_PVCS\" -gt 0 ]; then\n  echo \"⚠ WARNING: $PENDING_PVCS pending PVC(s) found\"\nfi\n\n# Verify rollback capability\necho \"Verifying rollback capability...\"\nHELM_HISTORY=$(helm history stellar-operator -n stellar-system --max 1 -o json 2>/dev/null || echo \"[]\")\nif [ \"$HELM_HISTORY\" != \"[]\" ]; then\n  echo \"✓ Previous release found - rollback is possible\"\nelse\n  echo \"⚠ WARNING: No previous release found - rollback may not be possible\"\nfi\n\n# Create upgrade checkpoint\necho \"Creating upgrade checkpoint...\"\nkubectl create configmap stellar-operator-upgrade-checkpoint \\\n  --from-literal=timestamp=\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\" \\\n  --from-literal=from-version=\"3.1.0\" \\\n  --from-literal=active-nodes=\"$ACTIVE_NODES\" \\\n  -n stellar-system \\\n  --dry-run=client -o yaml | kubectl apply -f -\n\necho \"\"\necho \"=== Pre-Upgrade Checks Complete ===\"\necho \"✓ Ready to proceed with upgrade\"\necho \"\"\n"
         image: ghcr.io/stellar/stellar-k8s:0.1.0
         imagePullPolicy: IfNotPresent
         name: pre-upgrade-checks
@@ -1667,8 +1852,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
     stellar.org/network: mainnet
   name: stellar-system
 ---
@@ -1831,21 +2016,53 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
+  annotations:
+    stellar.org/policy-topology: default-deny for the operator namespace. Allows only kube-apiserver reachability, cluster DNS, and the operator's metrics/REST API ports.
   labels:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-default-deny
   namespace: stellar-system
 spec:
   egress:
-  - {}
-  ingress:
   - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          component: kube-apiserver
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+  ingress:
+  - from:
+    - podSelector: {}
+    ports:
     - port: 9090
       protocol: TCP
+    - port: 9090
+      protocol: TCP
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: monitoring
+    ports:
     - port: 9090
       protocol: TCP
   podSelector: {}
@@ -1942,8 +2159,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-test
   namespace: stellar-system
 spec:
@@ -1976,8 +2193,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator
 spec:
   minAvailable: 2
@@ -1993,13 +2210,13 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator
 spec:
   ports:
   - name: http
-    port: 8080
+    port: 9090
     protocol: TCP
     targetPort: http
   - name: metrics
@@ -2019,8 +2236,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator-otel-collector
 spec:
   ports:
@@ -2047,8 +2264,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
     stellar.org/watcher-cloud: gcp
     stellar.org/watcher-region: europe-west1
   name: stellar-operator-watcher-europe-west1
@@ -2075,8 +2292,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
     stellar.org/watcher-cloud: aws
     stellar.org/watcher-region: us-east-1
   name: stellar-operator-watcher-us-east-1
@@ -2103,8 +2320,8 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
     stellar.org/watcher-cloud: aws
     stellar.org/watcher-region: us-west-2
   name: stellar-operator-watcher-us-west-2
@@ -2129,6 +2346,6 @@ metadata:
     app.kubernetes.io/instance: stellar-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: stellar-operator
-    app.kubernetes.io/version: 0.1.0
-    helm.sh/chart: stellar-operator-0.1.0
+    app.kubernetes.io/version: 3.1.0
+    helm.sh/chart: stellar-operator-3.1.0
   name: stellar-operator
