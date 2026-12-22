@@ -1260,6 +1260,8 @@ dependencies = [
  "async-trait",
  "axum 0.8.9",
  "base64 0.21.7",
+ "k8s-openapi",
+ "kube",
  "libc",
  "reqwest",
  "serde",
