@@ -172,6 +172,7 @@ default = ["rest-api", "metrics", "admission-webhook", "k8s-v1-30", "kafka"]
 rest-api = ["axum", "tower", "tower-http"]
 metrics = ["prometheus-client", "once_cell"]
 admission-webhook = [
+    "controller/webhook",
     "wasmtime",
     "wasmtime-wasi",
     "tokio-rustls",

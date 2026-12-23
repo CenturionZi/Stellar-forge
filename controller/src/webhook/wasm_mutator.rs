@@ -74,7 +74,7 @@ use axum::{
 };
 use base64::Engine as _;
 use serde_json::{json, Value};
-use tracing::{debug, error, info, instrument, warn};
+use tracing::{debug, error, info, warn};
 
 use crate::deployment::optimizer::{OptimizationResult, OptimizerConfig, WasmOptimizer};
 

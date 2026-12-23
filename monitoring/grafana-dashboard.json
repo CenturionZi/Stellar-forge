@@ -1005,6 +1005,7 @@
   "timepicker": {},
   "timezone": "browser",
   "title": "Stellar Infrastructure Overview",
+  "description": "Monitors Stellar Core node availability, sync status, ledger age and latest sequence, protocol version, peer connectivity, and CPU/memory usage alongside Stellar-K8s operator reconciliation metrics, managed node counts, resource usage, version, leader status, and uptime.",
   "uid": "stellar_k8s_overview",
   "version": 2,
   "weekStart": "",

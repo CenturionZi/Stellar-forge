@@ -44,7 +44,15 @@
 
 pub mod apis;
 pub mod autoscaler;
+pub mod crd;
 pub mod deployment;
+<<<<<<< HEAD
+=======
 pub mod lifecycle;
+>>>>>>> 5f050254ce67f5c4050626854cd2a0f4ffc7b0c8
+pub mod pdb;
 pub mod quorum;
 pub mod storage;
+pub mod testnet;
+#[cfg(feature = "webhook")]
+pub mod webhook;

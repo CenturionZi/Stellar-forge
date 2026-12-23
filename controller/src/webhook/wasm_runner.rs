@@ -61,7 +61,7 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use anyhow::{anyhow, bail, Context};
+use anyhow::Context;
 use serde::{Deserialize, Serialize};
 use tracing::{debug, error, info, instrument, warn};
 use wasmtime::{Config, Engine, Extern, Linker, Module, Store};
@@ -242,7 +242,7 @@ impl WasmRunner {
     /// * `name`       – A human-readable name used in logs.
     /// * `wasm_bytes` – Raw `.wasm` binary (not WAT text format).
     /// * `fail_open`  – If `true`, runtime errors allow the request through.
-    #[instrument(skip(self, wasm_bytes), fields(plugin = %name))]
+    #[instrument(skip(self, wasm_bytes, name), fields(plugin))]
     pub fn compile(
         &self,
         name: impl Into<String>,
@@ -250,6 +250,7 @@ impl WasmRunner {
         fail_open: bool,
     ) -> anyhow::Result<CompiledPlugin> {
         let name = name.into();
+        tracing::Span::current().record("plugin", name.as_str());
         let module =
             Module::from_binary(&self.engine, wasm_bytes).context("Failed to compile WASM module")?;
 
@@ -319,7 +320,7 @@ impl WasmRunner {
 
         // Cap instructions (fuel).
         store
-            .add_fuel(DEFAULT_FUEL)
+            .set_fuel(DEFAULT_FUEL)
             .map_err(|e| WasmRunnerError::Compile(e))?;
 
         // Cap linear memory growth.

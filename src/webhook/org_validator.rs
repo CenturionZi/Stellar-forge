@@ -279,7 +279,8 @@ fn validate_required_labels(node: &StellarNode, errors: &mut Vec<OrgValidationEr
 /// Supports: "500m", "1", "2.5", "4000m"
 fn parse_cpu_millicores(s: &str) -> Option<u64> {
     let s = s.trim();
- main
+    if let Some(m) = s.strip_suffix('m') {
+        m.parse::<u64>().ok()
     } else {
         s.parse::<f64>().ok().map(|v| (v * 1000.0) as u64)
     }
@@ -289,9 +290,17 @@ fn parse_cpu_millicores(s: &str) -> Option<u64> {
 /// Supports: "512Mi", "1Gi", "2048M", "1073741824" (bytes)
 fn parse_memory_mib(s: &str) -> Option<u64> {
     let s = s.trim();
-
+    if let Some(gib) = s.strip_suffix("Gi") {
+        gib.parse::<u64>().ok().map(|v| v * 1024)
+    } else if let Some(mib) = s.strip_suffix("Mi") {
+        mib.parse::<u64>().ok()
+    } else if let Some(kib) = s.strip_suffix("Ki") {
+        kib.parse::<u64>().ok().map(|v| v / 1024)
+    } else if let Some(megabytes) = s.strip_suffix('M') {
+        megabytes.parse::<u64>().ok()
+    } else if let Some(bytes) = s.strip_suffix('B') {
+        bytes.parse::<u64>().ok().map(|v| v / (1024 * 1024))
     } else {
-        // Raw bytes
         s.parse::<u64>().ok().map(|b| b / (1024 * 1024))
     }
 }

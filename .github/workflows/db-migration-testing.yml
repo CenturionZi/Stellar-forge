@@ -1,4 +1,8 @@
+# Tests database migrations for forward/rollback behavior and data integrity.
 name: Database Migration Testing
+
+permissions:
+  contents: read
 
 on:
   push:
@@ -19,8 +23,8 @@ on:
       - '.github/workflows/db-migration-testing.yml'
 
 concurrency:
-  group: db-migration-testing-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test-migrations:

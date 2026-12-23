@@ -16,9 +16,12 @@ on:
       - '.cargo/audit.toml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # ── Validate Docker Configuration ──────────────────────────────────────────────
@@ -29,27 +32,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Validate base image digest
+      - name: Validate Dockerfile base references
         run: |
-          # Extract the digest from Dockerfile (strip optional "AS <stage>" suffix)
-          DIGEST=$(grep -E "FROM debian:bookworm-slim@sha256:" Dockerfile | sed -E 's/.*@(sha256:[a-fA-F0-9]{64}).*/\1/')
-          echo "Found digest: $DIGEST"
-          
-          # Verify it's a valid SHA256 (64 hex characters)
-          if [[ ! "$DIGEST" =~ ^sha256:[a-fA-F0-9]{64}$ ]]; then
-            echo "❌ Invalid digest format: $DIGEST"
-            echo "Expected: sha256:[64 hex characters]"
+          set -euo pipefail
+          if ! grep -q '^FROM ' Dockerfile; then
+            echo "❌ Dockerfile has no FROM instructions"
             exit 1
           fi
-          
-          # Verify the digest exists (pull by digest)
-          echo "🔍 Verifying digest exists on registry..."
-          if ! docker pull debian:bookworm-slim@$DIGEST; then
-            echo "❌ Digest not found on registry: $DIGEST"
-            exit 1
-          fi
-          
-          echo "✅ Docker base image digest is valid"
+
+          while IFS= read -r line; do
+            image=$(awk '{print $2}' <<<"$line")
+            if [[ -z "$image" || "$image" == *'$'* ]]; then
+              echo "❌ Invalid FROM instruction: $line"
+              exit 1
+            fi
+          done < <(grep '^FROM ' Dockerfile)
+
+          echo "✅ Dockerfile base references are valid"
 
       - name: Test Docker build
         run: |

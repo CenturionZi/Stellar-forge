@@ -1,4 +1,8 @@
+# Validates Kubernetes manifests and checks CRD schema consistency.
 name: Kubernetes Resource Validation
+
+permissions:
+  contents: read
 
 on:
   push:

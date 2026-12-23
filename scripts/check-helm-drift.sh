@@ -173,7 +173,7 @@ yaml_diff() {
     fi
   fi
 
-  return 1
+
 }
 
 # ── Check for high-risk field changes in a diff ──────────────────────────────

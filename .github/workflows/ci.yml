@@ -1,3 +1,5 @@
+
+# Builds, tests, and scans the project on pushes and pull requests.
 name: CI/CD Pipeline
 
 on:
@@ -6,9 +8,12 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -121,6 +126,7 @@ jobs:
   preflight:
     name: Preflight (toolchain versions)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -192,6 +198,7 @@ jobs:
   repo-hygiene:
     name: Repository Hygiene
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -706,6 +713,7 @@ jobs:
     name: CRD Drift Check
     if: needs.changes.outputs.api_docs == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: [changes, lint]
     steps:
       - uses: actions/checkout@v7
@@ -1195,6 +1203,7 @@ jobs:
   dep-graph-guard:
     name: Dependency Graph Expansion Guard
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: [changes]
     if: needs.changes.outputs.deps == 'true'
     env:

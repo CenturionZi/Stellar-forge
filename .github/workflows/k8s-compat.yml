@@ -1,3 +1,4 @@
+# Runs Kubernetes compatibility smoke tests against supported cluster versions.
 name: Kubernetes Compatibility
 
 on:
@@ -10,10 +11,14 @@ concurrency:
   group: k8s-compat-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   smoke-tests:
     name: Compatibility Smoke Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       matrix:
         k8s_version: ["1.28.0", "1.29.0", "1.30.0"]

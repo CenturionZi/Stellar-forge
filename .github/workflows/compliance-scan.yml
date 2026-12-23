@@ -1,3 +1,5 @@
+
+# Runs a non-blocking kube-bench CIS compliance scan and uploads its report.
 name: Compliance Scan
 
 # kube-bench CIS compliance scan (issue #1380).
@@ -16,14 +18,17 @@ on:
     - cron: '0 3 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   KUBE_BENCH_VERSION: 0.9.5
   KIND_VERSION: v0.24.0
   KIND_IMAGE: kindest/node:v1.31.0
 
 concurrency:
-  group: compliance-scan-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   compliance-scan:

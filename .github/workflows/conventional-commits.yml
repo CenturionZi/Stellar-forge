@@ -1,3 +1,5 @@
+# Validates commit messages and changelog formatting.
+# Generates changelogs on release.
 name: Conventional Commits & Changelog
 
 # Validates that all commits follow Conventional Commits format and
@@ -21,8 +23,8 @@ on:
       - "v*.*.*"
 
 concurrency:
-  group: conventional-commits-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -33,6 +35,7 @@ jobs:
   validate-commits:
     name: Validate Conventional Commits
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v7
@@ -120,6 +123,7 @@ jobs:
   validate-changelog-format:
     name: Validate Changelog Format
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     if: always()
     steps:
       - uses: actions/checkout@v7

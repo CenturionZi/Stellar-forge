@@ -93,8 +93,8 @@ use std::sync::Arc;
 
 use controller::snapshots::{
     CloudProvider, EbsClientConfig, EbsSnapshotClient, GcpClientConfig, GcpSnapshotClient,
-    MockSnapshotClient, PvcCloneSpec, SnapshotController, SnapshotControllerConfig, SnapshotError,
-    SnapshotPhase, SnapshotRequest, SnapshotStatus, SnapshotClient,
+    MockSnapshotClient, PvcCloneSpec, SnapshotClient, SnapshotController, SnapshotControllerConfig,
+    SnapshotError, SnapshotPhase, SnapshotRequest, SnapshotStatus,
 };
 
 // ─── Helper ───────────────────────────────────────────────────────────────────
@@ -126,10 +126,7 @@ async fn full_lifecycle_with_mock_aws_client() {
     let controller = default_controller(cloud);
 
     let status = controller
-        .run_snapshot(&sample_request(
-            "validator-data",
-            "vol-0abc1234567890def",
-        ))
+        .run_snapshot(&sample_request("validator-data", "vol-0abc1234567890def"))
         .await
         .expect("snapshot lifecycle should succeed");
 
@@ -142,10 +139,7 @@ async fn full_lifecycle_with_mock_aws_client() {
         status.snapshot_id.is_some(),
         "snapshot_id must be populated"
     );
-    assert!(
-        status.created_at.is_some(),
-        "created_at must be populated"
-    );
+    assert!(status.created_at.is_some(), "created_at must be populated");
     assert!(
         status.pvc_clone_spec.is_some(),
         "pvc_clone_spec must be generated"
@@ -275,7 +269,10 @@ fn ebs_client_rejects_empty_region() {
         endpoint_url: None,
     });
     assert!(
-        matches!(result, Err(controller::snapshots::CloudSnapshotError::InvalidConfig { .. })),
+        matches!(
+            result,
+            Err(controller::snapshots::CloudSnapshotError::InvalidConfig { .. })
+        ),
         "should reject empty region"
     );
 }
@@ -297,10 +294,7 @@ fn gcp_client_create_snapshot_url() {
         url.contains("stellar-prod"),
         "URL should contain project id"
     );
-    assert!(
-        url.contains("europe-west1-b"),
-        "URL should contain zone"
-    );
+    assert!(url.contains("europe-west1-b"), "URL should contain zone");
     assert!(
         url.contains("my-validator-disk"),
         "URL should contain disk name"
@@ -328,7 +322,9 @@ async fn gcp_snapshot_name_is_rfc1035_safe() {
     let snap_id = status.snapshot_id.unwrap();
     // Mock produces IDs starting with "snap-mock-" which is safe
     assert!(
-        snap_id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-'),
+        snap_id
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-'),
         "snapshot ID should be alphanumeric + hyphen; got: {snap_id}"
     );
 }
@@ -381,7 +377,8 @@ async fn snapshot_tags_are_forwarded_to_cloud_provider() {
     let controller = default_controller(cloud);
 
     let mut req = sample_request("validator-data", "vol-0abc1234567890def");
-    req.tags.push(("cost-center".to_string(), "stellar-infra".to_string()));
+    req.tags
+        .push(("cost-center".to_string(), "stellar-infra".to_string()));
 
     // The mock always succeeds regardless of tags; this test verifies the
     // pipeline doesn't reject or drop custom tags.

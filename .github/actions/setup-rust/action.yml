@@ -14,6 +14,10 @@ inputs:
     description: Rust toolchain version
     required: false
     default: "stable"
+  targets:
+    description: Space-separated rustup targets to install
+    required: false
+    default: ""
   extra-tools:
     description: >
       Space-separated cargo subcommand crates to install (e.g. "cargo-audit
@@ -31,6 +35,7 @@ runs:
       with:
         toolchain: ${{ inputs.toolchain }}
         components: ${{ inputs.components }}
+        targets: ${{ inputs.targets }}
 
     - name: Install system dependencies
       shell: bash

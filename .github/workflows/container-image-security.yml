@@ -1,3 +1,4 @@
+# Scans container images for vulnerabilities and signs released main-branch images.
 name: Container Image Security
 
 # Issue #1420 — Container image scanning in CI pipeline.
@@ -58,8 +59,8 @@ on:
         default: ""
 
 concurrency:
-  group: container-security-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   REGISTRY: ghcr.io

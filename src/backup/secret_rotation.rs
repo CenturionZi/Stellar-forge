@@ -860,8 +860,6 @@ mod tests {
     async fn test_password_generation() {
         let config = SecretRotationConfig::default();
 
-        };
-
         let scheduler = SecretRotationScheduler::new(config.clone(), client);
         let password = scheduler.generate_secure_password();
 
@@ -872,8 +870,6 @@ mod tests {
     #[tokio::test]
     async fn test_password_hashing() {
         let config = SecretRotationConfig::default();
-
-        };
 
         let scheduler = SecretRotationScheduler::new(config, client);
         let password = "test_password_placeholder";

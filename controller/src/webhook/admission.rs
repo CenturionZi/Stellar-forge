@@ -68,7 +68,7 @@ use serde::{Deserialize, Serialize};
 use tokio::sync::RwLock;
 use tracing::{debug, error, info, instrument, warn};
 
-use super::wasm_runner::{CompiledPlugin, PolicyInput, PolicyOutput, WasmRunner, WasmRunnerError, WEBHOOK_TIMEOUT};
+use super::wasm_runner::{CompiledPlugin, PolicyInput, PolicyOutput, WasmRunner, WEBHOOK_TIMEOUT};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Kubernetes admission types (lightweight; no kube dependency in controller)

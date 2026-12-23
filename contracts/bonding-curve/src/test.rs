@@ -1,4 +1,16 @@
 // Copyright 2024 Stellar-K8s Contributors
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+// Copyright 2024 Stellar-K8s Contributors
 // Licensed under the Apache License, Version 2.0.
 
 use super::*;
@@ -117,6 +129,12 @@ fn sell_burns_curve_tokens_and_returns_reserve_tokens() {
 
 #[test]
 fn sell_rejects_low_return() {
+<<<<<<< HEAD
+    let return_amount = curve::calculate_sale_return(100, 100, 10000, 40);
+    assert_eq!(return_amount, 40);
+    assert!(return_amount < 41);
+}
+=======
     let (env, contract_id, buyer, token_id, reserve_id) = setup();
     let client = BondingCurveContractClient::new(&env, &contract_id);
     client.buy(&buyer, &100, &100);
@@ -140,3 +158,4 @@ fn assert_curve_state(env: &Env, contract_id: &Address, supply: i128, reserve: i
         );
     });
 }
+>>>>>>> 5f050254ce67f5c4050626854cd2a0f4ffc7b0c8

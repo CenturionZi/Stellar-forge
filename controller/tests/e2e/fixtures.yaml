@@ -35,7 +35,7 @@ spec:
 apiVersion: stellar.org/v1alpha1
 kind: StellarNode
 metadata: {name: v1, namespace: stellar}
-spec: {nodeType: Validator, network: Testnet}
+spec: {nodeType: Validator, network: testnet, version: "v21.0.0"}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -65,7 +65,7 @@ spec:
 apiVersion: stellar.org/v1alpha1
 kind: StellarNode
 metadata: {name: v2, namespace: stellar}
-spec: {nodeType: Validator, network: Testnet}
+spec: {nodeType: Validator, network: testnet, version: "v21.0.0"}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -95,7 +95,7 @@ spec:
 apiVersion: stellar.org/v1alpha1
 kind: StellarNode
 metadata: {name: v3, namespace: stellar}
-spec: {nodeType: Validator, network: Testnet}
+spec: {nodeType: Validator, network: testnet, version: "v21.0.0"}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -125,7 +125,7 @@ spec:
 apiVersion: stellar.org/v1alpha1
 kind: StellarNode
 metadata: {name: v4, namespace: stellar}
-spec: {nodeType: Validator, network: Testnet}
+spec: {nodeType: Validator, network: testnet, version: "v21.0.0"}
 ---
 apiVersion: apps/v1
 kind: StatefulSet

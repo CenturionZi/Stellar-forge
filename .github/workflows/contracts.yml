@@ -1,3 +1,4 @@
+# Builds and verifies the Soroban contract workspace for contract and workflow changes.
 name: Soroban Contracts
 
 # Only run when the contracts (or this workflow) change. Contracts live in their
@@ -15,8 +16,11 @@ on:
       - ".github/workflows/contracts.yml"
 
 concurrency:
-  group: contracts-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
@@ -27,14 +31,15 @@ jobs:
   royalty-splitter:
     name: royalty-splitter (fmt, clippy, test, wasm)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: contracts/royalty-splitter
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+      - name: Setup Rust
+        uses: ./.github/actions/setup-rust
         with:
           components: rustfmt, clippy
           # soroban-sdk 28 rejects wasm32-unknown-unknown on newer Rust.

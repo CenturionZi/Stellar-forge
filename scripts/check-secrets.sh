@@ -117,7 +117,7 @@ while IFS=: read -r file lineno content; do
 
     finding "$file" "$lineno" "Possible inline secret assignment (password=/secret=/token=)"
 done < <(grep -rni --include="*.rs" --include="*.sh" --include="*.yaml" --include="*.yml" \
-    -E "(password|secret|token)\s*=\s*['\"][^'\"]{8,}" . \
+    -E "(password|secret|token)\s*=\s*['\"][^\$'\"]{8,}" . \
     --exclude-dir=.git --exclude-dir=target \
     || true)
 

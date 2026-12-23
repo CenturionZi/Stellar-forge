@@ -6,6 +6,635 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 
 
+## Chart v0.3.0 (2026-12-23) [minor]
+
+• Merge pull request #932 from digofavour-hub/docs/helm-values-comments
+📝 docs(helm): document top-level settings in stellar-operator values.yaml
+• Merge pull request #926 from Chinkomania/feature/stellar-forge-page-metadata
+✨ feat(frontend): add description, noscript, and favicon to topology and builder pages
+• Merge pull request #925 from dayor2746-creator/docs/bonding-curve-readme
+📝 docs(bonding-curve): add README with overview, public functions, and …
+• Merge pull request #930 from Devadakene/add-comments-to-gitops-examples
+• add comments to gitops example manifests
+• Merge pull request #928 from benardvictory755-sudo/docs/data-pipeline-877
+📝 docs: add data pipeline guide
+• Merge pull request #931 from kinggwezia-stack/docs/config-mgmt
+📝 docs: document config_mgmt module in docs/config-mgmt.md
+• Merge pull request #929 from Daluworks/add-comments-to-example-manifests
+• add comments to example manifests: describe what each example creates and when to use it
+• Merge pull request #933 from digofavour-hub/docs/example-manifest-comments
+📝 docs(examples): add header comments to example YAML manifests
+• Merge pull request #927 from arike-tech/feature/page-metadata-favicon
+📝 docs(frontend): add metadata, noscript messages and favicons to frontend pages
+• Merge pull request #911 from Rotyx98-eng/docs/monitoring-dashboard-descriptions
+📝 docs(grafana): add top-level descriptions to monitoring dashboards
+• Merge pull request #855 from CenturionZi/issue680
+• Issue680
+• Merge pull request #853 from aneagle-max/issue845
+📝 chore: update workflow configurations with concurrency and timeout settings
+• Merge pull request #852 from aneagle-max/issue842
+📝 chore: add permissions and comments to workflow files
+• Merge pull request #851 from aneagle-max/issue840
+• Issue840
+📝 chore(helm): bump chart to v0.2.0 [skip ci]
+• Merge pull request #850 from aneagle-max/issue841
+🐛 refactor: update concurrency settings and add permissions in workflows
+📝 docs(examples): add header comments to example YAML manifests
+📝 docs(helm): document top-level settings in stellar-operator values.yaml
+📝 docs: document config_mgmt module in docs/config-mgmt.md
+• add comments to gitops example manifests
+• each file now has 2-4 # comment lines at the top describing what it creates
+• and when to use it. no yaml content modified
+• add comments to example manifests: describe what each example creates and when to use it
+• Signed-off-by: Daluworks <daluchu69@gmail.com>
+📝 docs: add data pipeline guide
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+📝 docs(frontend): add descriptions, noscript messages and favicons to frontend pages (#867)
+✨ feat(frontend): add description, noscript, and favicon to pages
+• Merge branch 'main' into docs/bonding-curve-readme
+📝 docs(bonding-curve): add README with overview, public functions, and build/test commands
+• Closes #644
+📝 docs(grafana): add top-level descriptions to monitoring dashboards
+• Signed-off-by: Rotyx98-eng <317978475+Rotyx98-eng@users.noreply.github.com>
+📝 chore: update concurrency settings in workflow files
+📝 chore: add blank line for improved readability in CI configuration
+📝 chore: add blank line for improved readability in compliance scan workflow
+🐛 fix: correct header formatting in README for benchmark baselines
+📝 docs: update README for benchmark baselines clarity and consistency
+• Merge branch 'issue690' of https://github.com/CenturionZi/Stellar-forge into issue690
+📝 chore: update workflow configurations with concurrency and timeout settings
+📝 chore: add permissions and comments to workflow files
+🐛 fix: update workflow permissions and concurrency settings in CI files
+📝 chore: reconcile local and remote issue841 branches
+✨ feat: enhance RBAC permissions for Stellar Operator
+• - Added additional rules for secrets management, including create, update, and delete verbs for specific resource names.
+• - Introduced a new ClusterRole for node reading capabilities.
+• - Updated existing ClusterRoleBindings to include the new ClusterRole.
+• - Enhanced NetworkPolicy to allow ingress and egress for specific services.
+• - Updated ConfigMaps and resource specifications for better configuration management.
+🐛 fix: update Rust installation script for security
+• - Implemented checksum verification for the rustup installer in setup scripts for both Linux and macOS.
+📝 chore: update test cases and contract files
+• - Added licensing information to various Rust contract files.
+• - Updated test cases to improve clarity and maintainability.
+• - Refactored variable names for better readability in blue-green deployment tests.
+🐛 refactor: improve webhook and WASM runner modules
+• - Cleaned up imports and optimized code in webhook admission and WASM runner modules.
+• - Enhanced logging and error handling in WASM compilation processes.
+📝 docs: update example configurations for StellarNode
+• - Modified example configurations to include node types and updated versions for various environments (mainnet, testnet, futurenet).
+• Merge branch 'main' into issue841
+🐛 fix: remove unsupported Docker build check from reliability validation
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+🐛 fix: correct Dockerfile reference validation shell logic
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+🐛 fix: validate Dockerfile references without stale digest assumptions
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+🐛 fix: restore CI reliability and compatibility builds
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+• Refactor code for improved readability and consistency
+• - Adjusted formatting in `wasm/cache.rs`, `wasm/compiler.rs`, and `wasm/mod.rs` for better alignment and clarity.
+• - Enhanced the `parse_cpu_millicores` and `parse_memory_mib` functions in `webhook/org_validator.rs` to streamline parsing logic.
+• - Cleaned up whitespace and formatting in various test files to maintain consistency.
+• - Updated assertions and error handling in telemetry-related files for better clarity and maintainability.
+• - Refactored cache handling in `wasm-plugins/src/cache.rs` and `wasm-plugins/src/lib.rs` to simplify code structure.
+• - Improved error handling and assertions in `wasm-plugins/src/quorum_eval.rs` and `wasm-plugins/src/quorum_eval_wasm.rs`.
+🐛 refactor: update concurrency settings and add permissions in workflows
+📝 docs: add README for benchmark baselines
+• add README for performance baselines in benchmarks
+• Merge pull request #837 from Praizfotos/docs/contract-doc-comments-cleanup
+📝 docs: add contract doc comments, descriptions, module docs and trim trailing whitespace
+• Merge pull request #838 from mic-ola/docs/scripts-ci-readme-local-run
+📝 docs(ci): add Running locally section to scripts/ci/README
+• Merge pull request #839 from peter204-code/docs/bonding-curve-debt-ceiling-readme-644-649
+📝 docs: add README for bonding-curve and debt-ceiling contracts (#644, …
+📝 docs: add README for bonding-curve and debt-ceiling contracts (#644, #649)
+📝 docs(ci): add Running locally section to scripts/ci/README
+📝 docs: add missing contract docs and trim trailing whitespace
+• Merge pull request #835 from danielchukuma-dev/docs/cross-shard-readme-647
+• [Docs] Complete cross-shard README for #647
+• Merge pull request #836 from davidtanko/docs/did-verifier-readme-651
+📝 docs(did-verifier): add contract README (#651)
+📝 docs(did-verifier): add contract README (#651)
+📝 docs(cross-shard): align README signatures with source
+• Merge pull request #833 from Vickakin/writea-shortintroducion
+✨ feat: feature
+• Merge pull request #834 from Fayedamz/docs/flash-loan-gas-oracle-readmes
+• Add flash-loan and gas-oracle READMEs
+• Add flash-loan and gas-oracle READMEs
+✨ feat: feature
+• Merge pull request #824 from Joshakin50/adddoc-comments
+✨ feat: feature
+✨ feat: feature
+• Merge pull request #786 from cold-13/docs/691-k6-benchmarks-readme
+• [Docs] Add README to benchmarks/k6
+• Merge pull request #787 from abdulqudus-dev/docs/upgrade-proxy-readme-677
+📝 docs(upgrade-proxy): add README for upgrade-proxy contract
+• Merge pull request #805 from itsnotOJ/docs/775-examples-gitops-readme
+📝 docs(examples): add README to examples/gitops (#775)
+• Merge pull request #806 from itsnotOJ/docs/783-scripts-ci-readme
+📝 docs(ci): add README to scripts/ci (#783)
+• Merge pull request #807 from itsnotOJ/docs/779-examples-scripts-readme
+📝 docs(examples): add README to examples/scripts (#779)
+• Merge branch 'main' into docs/779-examples-scripts-readme
+• Merge pull request #809 from Deborahakin84/adda-readme
+✨ feat: feature
+• Merge pull request #808 from itsnotOJ/docs/780-examples-security-readme
+📝 docs(examples): complete the examples/security README (#780)
+• Merge pull request #811 from ruthoreaji-123/docs/781-troubleshooting-readme
+📝 docs: add README to examples/troubleshooting
+• Merge pull request #812 from adesuwa-tech/feat/finalizer-volume-gc
+✨ feat(controller): kube-rs finalizer and orphaned-volume GC scanner
+• Merge pull request #814 from ademolabiyi92-design/test/792-bonding-curve
+📝 test(bonding-curve): exercise public calls and rejection cases
+• Merge pull request #813 from Cyberking99/fix/update-repository-links-684
+📝 docs: update repository links in 3 docs
+• Merge pull request #823 from notoflagosola-wq/fix/issue-801-contract-parse
+🐛 fix(contracts): repair Rust parse errors
+• Merge branch 'main' into fix/issue-801-contract-parse
+🐛 fix(contracts): repair Rust parse errors
+• Closes #801
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+• Merge pull request #815 from ademolabiyi92-design/fix/797-did-verifier-syntax
+🐛 fix(did-verifier): repair syntax in five Rust files
+• Merge pull request #816 from ola196/fix/800-contract-parse-errors
+🐛 fix(contracts): repair gas-oracle and add orderbook contract so all l…
+• Merge pull request #817 from morvane-oss/docs/749-ha-database-readme
+📝 docs: add HA database example README
+• Merge pull request #818 from aneagle-max/issue804
+✨ feat: report memory usage in Wasm execution results
+• Merge pull request #819 from aneagle-max/issue803
+✨ feat: integrate Slack alerts for DR drill failures
+• Merge pull request #820 from aneagle-max/issue802
+🐛 refactor: update placeholder content in RCA sections for clarity
+• Merge pull request #821 from aneagle-max/issue656
+✨ feat: add README for Fee Vault contract
+• Merge pull request #822 from ONEONUORA/readme
+✨ feat: add readme
+✨ feat: add readme
+✨ feat: add README for Fee Vault contract
+🐛 refactor: update placeholder content in RCA sections for clarity
+✨ feat: integrate Slack alerts for DR drill failures
+✨ feat: report memory usage in Wasm execution results
+📝 docs: add HA database example README
+• Merge branch 'main' into fix/800-contract-parse-errors
+🐛 fix(contracts): repair gas-oracle and add orderbook contract so all listed files parse
+• The gas-oracle lib.rs did not parse: stripped '#' on inner attributes and
+• derive/contract macros, mangled identifiers (Errn, unwrap_orl, TtL), a stray
+• '#]' closer in the test module, and an invalid crate-style use statement.
+• Restore the contract and its test module so the file compiles, tests pass
+• (3/3), and rustfmt --edition 2021 --check reports no errors.
+• The orderbook contract referenced by the issue (src/lib.rs, src/queue.rs)
+• did not exist anywhere in the repository, so the crate is introduced:
+• src/queue.rs holds a FIFO PriceLevelQueue of order identifiers per price
+• level, and src/lib.rs exposes place/cancel/query entrypoints with sorted
+• price levels. 8/8 unit tests pass and rustfmt is clean.
+• Closes #800
+🐛 fix(did-verifier): repair syntax in five Rust files
+• Signed-off-by: ademolabiyi92-design <330027099+ademolabiyi92-design@users.noreply.github.com>
+📝 test(bonding-curve): exercise contract state and rejected calls
+• Signed-off-by: ademolabiyi92-design <330027099+ademolabiyi92-design@users.noreply.github.com>
+📝 docs: update repository links in 3 docs
+✨ feat(controller): kube-rs finalizer and orphaned-volume GC scanner (#304)
+• Closes #304
+• Implements the two modules required by the issue:
+• controller/src/lifecycle/finalizers.rs
+•   - STELLAR_NODE_FINALIZER constant ('stellar.k8s.io/volume-gc').
+•   - ensure_finalizer(): injects the finalizer into metadata.finalizers on
+•     every reconcile of a non-deleting StellarNode (no-op when already present).
+•   - run_finalizer(): blocking reconciliation loop that fires when
+•     metadata.deletionTimestamp is set:
+•       1. Patches the stellar-core pod with 'stellar.k8s.io/shutdown-requested:
+•          true' (the sidecar watches this annotation to initiate a graceful
+•          stellar-core database flush before the volume is unbound).
+•       2. Polls until the pod reaches Succeeded/Failed or the shutdown grace
+•          period expires (default 30 s).
+•       3. Annotates the PVC with 'stellar.k8s.io/gc-requested: true' and
+•          'stellar.k8s.io/gc-reason: retentionPolicy:Delete'.
+•       4. Removes the finalizer string to allow API server deletion.
+•   - Hard timeout (default 120 s): if the entire sequence has not finished,
+•     the finalizer is force-removed so namespace deletion is never permanently
+•     blocked. Logged at warn and surfaces as FinalizerError::HardTimeoutExceeded.
+•   - FinalizerConfig builder (with_pvc, with_shutdown_grace_secs,
+•     with_hard_timeout_secs) with safe defaults.
+•   - 10 unit tests: config defaults, QDN finalizer name, error messages,
+•     timeout fires when inner future hangs, patch body valid JSON.
+• controller/src/storage/gc.rs
+•   - GarbageCollector::run(): scans for PVCs carrying both
+•     'stellar.k8s.io/gc-requested: true' AND
+•     'stellar.k8s.io/gc-reason: retentionPolicy:Delete' that are NOT in Bound
+•     phase, then deletes them with foreground cascading deletion (letting the
+•     CSI finalizer drive disk removal).
+•   - Dry-run mode: logs what would be deleted without side effects.
+•   - Per-run deletion cap (default 20) prevents CSI call storms; returns
+•     GcError::DeletionCapReached when hit.
+•   - GcConfig builders: cluster_wide(), namespaced(), with_dry_run(),
+•     with_max_deletions().
+•   - GcReport: pvcs_scanned, pvcs_eligible, pvcs_deleted, pvcs_deferred.
+•   - 14 unit tests covering config builders, eligibility filter (all
+•     positive/negative annotation + phase combinations), deferred count
+•     saturation, error display, annotation constant format.
+• controller/src/storage/mod.rs
+•   - New mod.rs exposing both gc and tmpfs submodules.
+• controller/src/lifecycle/mod.rs
+•   - New mod.rs exposing finalizers submodule.
+• controller/src/lib.rs
+•   - Adds pub mod lifecycle and pub mod storage with updated doc-comment.
+• controller/Cargo.toml
+•   - Adds kube 0.94 (runtime, client, derive) and k8s-openapi 0.22 (v1_30)
+•     as dependencies (already present in the workspace root but not in the
+•     controller crate).
+📝 docs: add README to examples/troubleshooting
+• Merge pull request #810 from nahtancrypto/adddoc-comment
+✨ feat: feature
+✨ feat: feature
+✨ feat: feature
+📝 docs(examples): complete the examples/security README (#780)
+• examples/security/README.md was added in #764 with a purpose paragraph
+• and an accurate one-line description of each file (re-checked against
+• all six files). This adds what a reader still needs to use them safely:
+• - audit-rbac.sh is non-mutating (`kubectl auth can-i` impersonation,
+•   server-side dry-runs, read-only get/logs), where to run it, its
+•   environment overrides, and its PASS/FAIL output and exit code.
+• - The ExternalSecret examples' placeholders that must be replaced (AWS
+•   role ARN and region, Vault server URL), linking the prerequisites in
+•   docs/security/secrets-management.md.
+• - Link to docs/security/rbac-hardening.md.
+• Documentation only.
+• Closes #780
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+📝 docs(examples): add README to examples/gitops (#775)
+• One paragraph on the folder (Argo CD + Kustomize GitOps layout:
+• shared StellarNode base, one overlay per network, Applications that
+• sync them; Testnet/Futurenet automated, Mainnet manual) and one line
+• each for argocd/, base/ and overlays/, checked against the manifests.
+• Links docs/operations/gitops-argocd.md and the existing argocd/README.
+• Documentation only.
+• Closes #775
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+📝 docs(ci): add README to scripts/ci (#783)
+• One paragraph on what the folder is for (the checks the GitHub Actions
+• workflows run, runnable locally from the repo root) and one line per
+• script, checked against each file: cache-key conventions, scoped
+• TODO/FIXME policy, failure diagnostics bundle, CRD JSON schema
+• generation/drift, Helm upgrade-path check, Kubernetes compatibility
+• smoke tests, DB migration harness, config sample validation, and the
+• yamllint/schema/kubeconform gate. Links .github/CI_COMMANDS.md.
+• Documentation only.
+• Closes #783
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+📝 docs(examples): add README to examples/scripts (#779)
+• One paragraph on what the folder is for and one line per script,
+• checked against each file:
+• - arm-upgrade.sh: arm/show/clear a Stellar Core protocol upgrade on one
+•   validator pod via the `upgrades` HTTP command over kubectl exec.
+• - run-fio-benchmark.sh: fio storage benchmark against the validator and
+•   archive targets in docs/performance/bare-metal-iops.md (scratch file
+•   only, refuses raw devices).
+• - shamir-split.py: k-of-n Shamir sharding and recovery of validator
+•   seeds, standard library only, with public-key verification.
+• Links to the runbooks each script references. Documentation only.
+• Closes #779
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+• Merge pull request #788 from Bukky-Abe/adda-readme
+✨ feat: feature
+• Merge pull request #789 from Ameer-5-5/fix-issue-784
+📝 docs: add README for scripts/lib (#784)
+• Merge branch 'main' into fix-issue-784
+📝 docs: add README for scripts/lib (#784)
+✨ feat: feature
+📝 docs(upgrade-proxy): add README for upgrade-proxy contract
+• Add a README describing the Upgrade Proxy Soroban contract,
+• including a plain-language overview, all 8 public functions with
+• one-line descriptions, and build/test commands.
+• Closes #677
+📝 docs: add README for k6 benchmarks
+• Merge pull request #704 from Devadakene/docs/multisig-factory-readme
+📝 docs: add README for multisig-factory contract
+• Merge pull request #705 from Devadakene/docs/streaming-pay-readme
+📝 docs(streaming-pay): add contract README
+• Merge pull request #713 from abojeEdwin/fix/docs-broken-links-682
+🐛 fix: correct 8 broken documentation links
+• Merge pull request #719 from Devadakene/docs/smart-multisig-readme
+📝 docs(smart-multisig): add contract README
+• Merge pull request #720 from Opulencechuks/docs/index-page-links
+• Docs/index page links
+• Merge branch 'main' into docs/index-page-links
+• Merge pull request #721 from Opulencechuks/docs/escrow-readme
+📝 docs(escrow): add README documenting contract overview, public functions, and commands
+• Merge pull request #722 from devogechukwu/docs/merkle-verifier-readme
+• Docs/merkle verifier readme
+• Merge pull request #723 from devogechukwu/docs/dutch-auction-readme
+• Docs/dutch auction readme
+• Merge pull request #724 from devogechukwu/docs/htlc-escrow-readme
+• Docs/htlc escrow readme
+📝 docs(htlc-escrow): add README for htlc-escrow contract
+📝 docs(merkle-verifier): add README for merkle-verifier contract
+📝 docs(dutch-auction): add contract README
+📝 docs(escrow): add README documenting contract overview, public functions, and commands
+📝 docs: add page links and descriptions to getting-started and deployment-guides index pages
+📝 chore(helm): bump chart to v3.0.0 [skip ci]
+📝 docs(smart-multisig): add contract README
+🐛 fix: correct 8 broken documentation links (#682)
+• - Fix FORMAL_VERIFICATION.md: remove link to non-existent finalizers.rs
+• - Fix MONITORING_OPERATIONAL_RUNBOOK.md: correct relative paths for MONITORING_SETUP_GUIDE.md and STELLAR_METRICS_GUIDE.md
+• - Fix MONITORING_SETUP_GUIDE.md: correct relative paths for 4 links (metrics guide, SCP topology, Byzantine monitoring, cost optimization)
+• - Fix setup-prerequisites.md: correct relative path to DEVELOPMENT.md (needs ../../ from docs/development/)
+• All links now point to existing files with correct relative paths.
+📝 docs(streaming-pay): add contract README
+📝 docs: add README for multisig-factory contract
+
+
+## Chart v0.2.0 (2026-12-22) [minor]
+
+• Merge pull request #850 from aneagle-max/issue841
+🐛 refactor: update concurrency settings and add permissions in workflows
+📝 chore: reconcile local and remote issue841 branches
+✨ feat: enhance RBAC permissions for Stellar Operator
+• - Added additional rules for secrets management, including create, update, and delete verbs for specific resource names.
+• - Introduced a new ClusterRole for node reading capabilities.
+• - Updated existing ClusterRoleBindings to include the new ClusterRole.
+• - Enhanced NetworkPolicy to allow ingress and egress for specific services.
+• - Updated ConfigMaps and resource specifications for better configuration management.
+🐛 fix: update Rust installation script for security
+• - Implemented checksum verification for the rustup installer in setup scripts for both Linux and macOS.
+📝 chore: update test cases and contract files
+• - Added licensing information to various Rust contract files.
+• - Updated test cases to improve clarity and maintainability.
+• - Refactored variable names for better readability in blue-green deployment tests.
+🐛 refactor: improve webhook and WASM runner modules
+• - Cleaned up imports and optimized code in webhook admission and WASM runner modules.
+• - Enhanced logging and error handling in WASM compilation processes.
+📝 docs: update example configurations for StellarNode
+• - Modified example configurations to include node types and updated versions for various environments (mainnet, testnet, futurenet).
+• Merge branch 'main' into issue841
+🐛 fix: remove unsupported Docker build check from reliability validation
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+🐛 fix: correct Dockerfile reference validation shell logic
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+🐛 fix: validate Dockerfile references without stale digest assumptions
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+🐛 fix: restore CI reliability and compatibility builds
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+• Refactor code for improved readability and consistency
+• - Adjusted formatting in `wasm/cache.rs`, `wasm/compiler.rs`, and `wasm/mod.rs` for better alignment and clarity.
+• - Enhanced the `parse_cpu_millicores` and `parse_memory_mib` functions in `webhook/org_validator.rs` to streamline parsing logic.
+• - Cleaned up whitespace and formatting in various test files to maintain consistency.
+• - Updated assertions and error handling in telemetry-related files for better clarity and maintainability.
+• - Refactored cache handling in `wasm-plugins/src/cache.rs` and `wasm-plugins/src/lib.rs` to simplify code structure.
+• - Improved error handling and assertions in `wasm-plugins/src/quorum_eval.rs` and `wasm-plugins/src/quorum_eval_wasm.rs`.
+🐛 refactor: update concurrency settings and add permissions in workflows
+• Merge pull request #837 from Praizfotos/docs/contract-doc-comments-cleanup
+📝 docs: add contract doc comments, descriptions, module docs and trim trailing whitespace
+• Merge pull request #838 from mic-ola/docs/scripts-ci-readme-local-run
+📝 docs(ci): add Running locally section to scripts/ci/README
+• Merge pull request #839 from peter204-code/docs/bonding-curve-debt-ceiling-readme-644-649
+📝 docs: add README for bonding-curve and debt-ceiling contracts (#644, …
+📝 docs: add README for bonding-curve and debt-ceiling contracts (#644, #649)
+📝 docs(ci): add Running locally section to scripts/ci/README
+📝 docs: add missing contract docs and trim trailing whitespace
+• Merge pull request #835 from danielchukuma-dev/docs/cross-shard-readme-647
+• [Docs] Complete cross-shard README for #647
+• Merge pull request #836 from davidtanko/docs/did-verifier-readme-651
+📝 docs(did-verifier): add contract README (#651)
+📝 docs(did-verifier): add contract README (#651)
+📝 docs(cross-shard): align README signatures with source
+• Merge pull request #833 from Vickakin/writea-shortintroducion
+✨ feat: feature
+• Merge pull request #834 from Fayedamz/docs/flash-loan-gas-oracle-readmes
+• Add flash-loan and gas-oracle READMEs
+• Add flash-loan and gas-oracle READMEs
+✨ feat: feature
+• Merge pull request #824 from Joshakin50/adddoc-comments
+✨ feat: feature
+✨ feat: feature
+• Merge pull request #786 from cold-13/docs/691-k6-benchmarks-readme
+• [Docs] Add README to benchmarks/k6
+• Merge pull request #787 from abdulqudus-dev/docs/upgrade-proxy-readme-677
+📝 docs(upgrade-proxy): add README for upgrade-proxy contract
+• Merge pull request #805 from itsnotOJ/docs/775-examples-gitops-readme
+📝 docs(examples): add README to examples/gitops (#775)
+• Merge pull request #806 from itsnotOJ/docs/783-scripts-ci-readme
+📝 docs(ci): add README to scripts/ci (#783)
+• Merge pull request #807 from itsnotOJ/docs/779-examples-scripts-readme
+📝 docs(examples): add README to examples/scripts (#779)
+• Merge branch 'main' into docs/779-examples-scripts-readme
+• Merge pull request #809 from Deborahakin84/adda-readme
+✨ feat: feature
+• Merge pull request #808 from itsnotOJ/docs/780-examples-security-readme
+📝 docs(examples): complete the examples/security README (#780)
+• Merge pull request #811 from ruthoreaji-123/docs/781-troubleshooting-readme
+📝 docs: add README to examples/troubleshooting
+• Merge pull request #812 from adesuwa-tech/feat/finalizer-volume-gc
+✨ feat(controller): kube-rs finalizer and orphaned-volume GC scanner
+• Merge pull request #814 from ademolabiyi92-design/test/792-bonding-curve
+📝 test(bonding-curve): exercise public calls and rejection cases
+• Merge pull request #813 from Cyberking99/fix/update-repository-links-684
+📝 docs: update repository links in 3 docs
+• Merge pull request #823 from notoflagosola-wq/fix/issue-801-contract-parse
+🐛 fix(contracts): repair Rust parse errors
+• Merge branch 'main' into fix/issue-801-contract-parse
+🐛 fix(contracts): repair Rust parse errors
+• Closes #801
+• Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+• Merge pull request #815 from ademolabiyi92-design/fix/797-did-verifier-syntax
+🐛 fix(did-verifier): repair syntax in five Rust files
+• Merge pull request #816 from ola196/fix/800-contract-parse-errors
+🐛 fix(contracts): repair gas-oracle and add orderbook contract so all l…
+• Merge pull request #817 from morvane-oss/docs/749-ha-database-readme
+📝 docs: add HA database example README
+• Merge pull request #818 from aneagle-max/issue804
+✨ feat: report memory usage in Wasm execution results
+• Merge pull request #819 from aneagle-max/issue803
+✨ feat: integrate Slack alerts for DR drill failures
+• Merge pull request #820 from aneagle-max/issue802
+🐛 refactor: update placeholder content in RCA sections for clarity
+• Merge pull request #821 from aneagle-max/issue656
+✨ feat: add README for Fee Vault contract
+• Merge pull request #822 from ONEONUORA/readme
+✨ feat: add readme
+✨ feat: add readme
+✨ feat: add README for Fee Vault contract
+🐛 refactor: update placeholder content in RCA sections for clarity
+✨ feat: integrate Slack alerts for DR drill failures
+✨ feat: report memory usage in Wasm execution results
+📝 docs: add HA database example README
+• Merge branch 'main' into fix/800-contract-parse-errors
+🐛 fix(contracts): repair gas-oracle and add orderbook contract so all listed files parse
+• The gas-oracle lib.rs did not parse: stripped '#' on inner attributes and
+• derive/contract macros, mangled identifiers (Errn, unwrap_orl, TtL), a stray
+• '#]' closer in the test module, and an invalid crate-style use statement.
+• Restore the contract and its test module so the file compiles, tests pass
+• (3/3), and rustfmt --edition 2021 --check reports no errors.
+• The orderbook contract referenced by the issue (src/lib.rs, src/queue.rs)
+• did not exist anywhere in the repository, so the crate is introduced:
+• src/queue.rs holds a FIFO PriceLevelQueue of order identifiers per price
+• level, and src/lib.rs exposes place/cancel/query entrypoints with sorted
+• price levels. 8/8 unit tests pass and rustfmt is clean.
+• Closes #800
+🐛 fix(did-verifier): repair syntax in five Rust files
+• Signed-off-by: ademolabiyi92-design <330027099+ademolabiyi92-design@users.noreply.github.com>
+📝 test(bonding-curve): exercise contract state and rejected calls
+• Signed-off-by: ademolabiyi92-design <330027099+ademolabiyi92-design@users.noreply.github.com>
+📝 docs: update repository links in 3 docs
+✨ feat(controller): kube-rs finalizer and orphaned-volume GC scanner (#304)
+• Closes #304
+• Implements the two modules required by the issue:
+• controller/src/lifecycle/finalizers.rs
+•   - STELLAR_NODE_FINALIZER constant ('stellar.k8s.io/volume-gc').
+•   - ensure_finalizer(): injects the finalizer into metadata.finalizers on
+•     every reconcile of a non-deleting StellarNode (no-op when already present).
+•   - run_finalizer(): blocking reconciliation loop that fires when
+•     metadata.deletionTimestamp is set:
+•       1. Patches the stellar-core pod with 'stellar.k8s.io/shutdown-requested:
+•          true' (the sidecar watches this annotation to initiate a graceful
+•          stellar-core database flush before the volume is unbound).
+•       2. Polls until the pod reaches Succeeded/Failed or the shutdown grace
+•          period expires (default 30 s).
+•       3. Annotates the PVC with 'stellar.k8s.io/gc-requested: true' and
+•          'stellar.k8s.io/gc-reason: retentionPolicy:Delete'.
+•       4. Removes the finalizer string to allow API server deletion.
+•   - Hard timeout (default 120 s): if the entire sequence has not finished,
+•     the finalizer is force-removed so namespace deletion is never permanently
+•     blocked. Logged at warn and surfaces as FinalizerError::HardTimeoutExceeded.
+•   - FinalizerConfig builder (with_pvc, with_shutdown_grace_secs,
+•     with_hard_timeout_secs) with safe defaults.
+•   - 10 unit tests: config defaults, QDN finalizer name, error messages,
+•     timeout fires when inner future hangs, patch body valid JSON.
+• controller/src/storage/gc.rs
+•   - GarbageCollector::run(): scans for PVCs carrying both
+•     'stellar.k8s.io/gc-requested: true' AND
+•     'stellar.k8s.io/gc-reason: retentionPolicy:Delete' that are NOT in Bound
+•     phase, then deletes them with foreground cascading deletion (letting the
+•     CSI finalizer drive disk removal).
+•   - Dry-run mode: logs what would be deleted without side effects.
+•   - Per-run deletion cap (default 20) prevents CSI call storms; returns
+•     GcError::DeletionCapReached when hit.
+•   - GcConfig builders: cluster_wide(), namespaced(), with_dry_run(),
+•     with_max_deletions().
+•   - GcReport: pvcs_scanned, pvcs_eligible, pvcs_deleted, pvcs_deferred.
+•   - 14 unit tests covering config builders, eligibility filter (all
+•     positive/negative annotation + phase combinations), deferred count
+•     saturation, error display, annotation constant format.
+• controller/src/storage/mod.rs
+•   - New mod.rs exposing both gc and tmpfs submodules.
+• controller/src/lifecycle/mod.rs
+•   - New mod.rs exposing finalizers submodule.
+• controller/src/lib.rs
+•   - Adds pub mod lifecycle and pub mod storage with updated doc-comment.
+• controller/Cargo.toml
+•   - Adds kube 0.94 (runtime, client, derive) and k8s-openapi 0.22 (v1_30)
+•     as dependencies (already present in the workspace root but not in the
+•     controller crate).
+📝 docs: add README to examples/troubleshooting
+• Merge pull request #810 from nahtancrypto/adddoc-comment
+✨ feat: feature
+✨ feat: feature
+✨ feat: feature
+📝 docs(examples): complete the examples/security README (#780)
+• examples/security/README.md was added in #764 with a purpose paragraph
+• and an accurate one-line description of each file (re-checked against
+• all six files). This adds what a reader still needs to use them safely:
+• - audit-rbac.sh is non-mutating (`kubectl auth can-i` impersonation,
+•   server-side dry-runs, read-only get/logs), where to run it, its
+•   environment overrides, and its PASS/FAIL output and exit code.
+• - The ExternalSecret examples' placeholders that must be replaced (AWS
+•   role ARN and region, Vault server URL), linking the prerequisites in
+•   docs/security/secrets-management.md.
+• - Link to docs/security/rbac-hardening.md.
+• Documentation only.
+• Closes #780
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+📝 docs(examples): add README to examples/gitops (#775)
+• One paragraph on the folder (Argo CD + Kustomize GitOps layout:
+• shared StellarNode base, one overlay per network, Applications that
+• sync them; Testnet/Futurenet automated, Mainnet manual) and one line
+• each for argocd/, base/ and overlays/, checked against the manifests.
+• Links docs/operations/gitops-argocd.md and the existing argocd/README.
+• Documentation only.
+• Closes #775
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+📝 docs(ci): add README to scripts/ci (#783)
+• One paragraph on what the folder is for (the checks the GitHub Actions
+• workflows run, runnable locally from the repo root) and one line per
+• script, checked against each file: cache-key conventions, scoped
+• TODO/FIXME policy, failure diagnostics bundle, CRD JSON schema
+• generation/drift, Helm upgrade-path check, Kubernetes compatibility
+• smoke tests, DB migration harness, config sample validation, and the
+• yamllint/schema/kubeconform gate. Links .github/CI_COMMANDS.md.
+• Documentation only.
+• Closes #783
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+📝 docs(examples): add README to examples/scripts (#779)
+• One paragraph on what the folder is for and one line per script,
+• checked against each file:
+• - arm-upgrade.sh: arm/show/clear a Stellar Core protocol upgrade on one
+•   validator pod via the `upgrades` HTTP command over kubectl exec.
+• - run-fio-benchmark.sh: fio storage benchmark against the validator and
+•   archive targets in docs/performance/bare-metal-iops.md (scratch file
+•   only, refuses raw devices).
+• - shamir-split.py: k-of-n Shamir sharding and recovery of validator
+•   seeds, standard library only, with public-key verification.
+• Links to the runbooks each script references. Documentation only.
+• Closes #779
+• Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+• Claude-Session: https://claude.ai/code/session_01SDKTVmv1EqnamYLfpKeUin
+• Merge pull request #788 from Bukky-Abe/adda-readme
+✨ feat: feature
+• Merge pull request #789 from Ameer-5-5/fix-issue-784
+📝 docs: add README for scripts/lib (#784)
+• Merge branch 'main' into fix-issue-784
+📝 docs: add README for scripts/lib (#784)
+✨ feat: feature
+📝 docs(upgrade-proxy): add README for upgrade-proxy contract
+• Add a README describing the Upgrade Proxy Soroban contract,
+• including a plain-language overview, all 8 public functions with
+• one-line descriptions, and build/test commands.
+• Closes #677
+📝 docs: add README for k6 benchmarks
+• Merge pull request #704 from Devadakene/docs/multisig-factory-readme
+📝 docs: add README for multisig-factory contract
+• Merge pull request #705 from Devadakene/docs/streaming-pay-readme
+📝 docs(streaming-pay): add contract README
+• Merge pull request #713 from abojeEdwin/fix/docs-broken-links-682
+🐛 fix: correct 8 broken documentation links
+• Merge pull request #719 from Devadakene/docs/smart-multisig-readme
+📝 docs(smart-multisig): add contract README
+• Merge pull request #720 from Opulencechuks/docs/index-page-links
+• Docs/index page links
+• Merge branch 'main' into docs/index-page-links
+• Merge pull request #721 from Opulencechuks/docs/escrow-readme
+📝 docs(escrow): add README documenting contract overview, public functions, and commands
+• Merge pull request #722 from devogechukwu/docs/merkle-verifier-readme
+• Docs/merkle verifier readme
+• Merge pull request #723 from devogechukwu/docs/dutch-auction-readme
+• Docs/dutch auction readme
+• Merge pull request #724 from devogechukwu/docs/htlc-escrow-readme
+• Docs/htlc escrow readme
+📝 docs(htlc-escrow): add README for htlc-escrow contract
+📝 docs(merkle-verifier): add README for merkle-verifier contract
+📝 docs(dutch-auction): add contract README
+📝 docs(escrow): add README documenting contract overview, public functions, and commands
+📝 docs: add page links and descriptions to getting-started and deployment-guides index pages
+📝 chore(helm): bump chart to v3.0.0 [skip ci]
+📝 docs(smart-multisig): add contract README
+🐛 fix: correct 8 broken documentation links (#682)
+• - Fix FORMAL_VERIFICATION.md: remove link to non-existent finalizers.rs
+• - Fix MONITORING_OPERATIONAL_RUNBOOK.md: correct relative paths for MONITORING_SETUP_GUIDE.md and STELLAR_METRICS_GUIDE.md
+• - Fix MONITORING_SETUP_GUIDE.md: correct relative paths for 4 links (metrics guide, SCP topology, Byzantine monitoring, cost optimization)
+• - Fix setup-prerequisites.md: correct relative path to DEVELOPMENT.md (needs ../../ from docs/development/)
+• All links now point to existing files with correct relative paths.
+📝 docs(streaming-pay): add contract README
+📝 docs: add README for multisig-factory contract
+
+
 ## Chart v3.0.0 (2026-11-20) [major]
 
 

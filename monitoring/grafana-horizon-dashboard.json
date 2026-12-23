@@ -823,6 +823,7 @@
   "timepicker": {},
   "timezone": "browser",
   "title": "Stellar Horizon Nodes - API Metrics",
+  "description": "Monitors Stellar Horizon API request rate, latency percentiles, request error ratio, transaction throughput, ingestion lag, and database replication lag, connection pool status, size, and average query duration.",
   "uid": "stellar_horizon_dashboard",
   "version": 1,
   "weekStart": ""

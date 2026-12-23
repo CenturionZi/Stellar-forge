@@ -1,3 +1,4 @@
+# Runs scheduled load tests and enforces performance budgets; validates the budget evaluator on relevant PRs.
 name: Load Test & Performance Budgets
 
 # Scheduled load testing with absolute SLO enforcement (issue #1336).

@@ -39,6 +39,10 @@ on:
         default: "false"
         type: boolean
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: write   # push tag, commit bumped Chart.yaml
   packages: write   # push OCI chart to ghcr.io
@@ -55,6 +59,7 @@ jobs:
   version-bump:
     name: Determine Version Bump
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       bump_type: ${{ steps.detect.outputs.bump_type }}
       current_version: ${{ steps.detect.outputs.current_version }}
@@ -84,6 +89,7 @@ jobs:
   check-skip:
     name: Check if Release Needed
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     needs: version-bump
     steps:
       - name: Summarise decision
@@ -106,6 +112,7 @@ jobs:
   bump-and-tag:
     name: Bump Chart Version & Tag
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: version-bump
     if: needs.version-bump.outputs.has_changes == 'true'
     outputs:
@@ -203,6 +210,7 @@ jobs:
   publish-chart:
     name: Package & Publish to OCI Registry
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: [version-bump, bump-and-tag]
     if: needs.version-bump.outputs.has_changes == 'true' && github.event.inputs.dry_run != 'true'
 

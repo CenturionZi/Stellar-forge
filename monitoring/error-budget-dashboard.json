@@ -1,5 +1,6 @@
 {
   "title": "Stellar-K8s Error Budget Dashboard",
+  "description": "Monitors Stellar-K8s API availability, latency, and 5xx error-rate SLO compliance against error budget targets alongside current burn rates and burn rate trends.",
   "uid": "stellar-error-budget",
   "version": 1,
   "schemaVersion": 39,

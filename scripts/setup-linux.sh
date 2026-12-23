@@ -32,7 +32,25 @@ detect_os() {
 install_rust() {
   if command -v cargo >/dev/null 2>&1; then info "Rust already installed: $(cargo --version)"; return; fi
   info "Installing Rust via rustup..."
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+  local installer expected_sha actual_sha
+  expected_sha="ebecdaf415e016c8f33721c5f8fddcd6bfb50e35a571113ff581baa9de4283a1"
+  installer="$(mktemp)"
+  if ! curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs -o "$installer"; then
+    rm -f "$installer"
+    fail "Unable to download the rustup installer"
+    return 1
+  fi
+  actual_sha="$(sha256sum "$installer" | awk '{print $1}')"
+  if [[ "$actual_sha" != "$expected_sha" ]]; then
+    rm -f "$installer"
+    fail "The rustup installer checksum did not match"
+    return 1
+  fi
+  if ! sh "$installer" -y --default-toolchain stable; then
+    rm -f "$installer"
+    return 1
+  fi
+  rm -f "$installer"
   # shellcheck source=/dev/null
   source "$HOME/.cargo/env" || true
   rustup component add clippy rustfmt || true
